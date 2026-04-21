@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI Frame Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080b10;
+  --s1: #0e1219;
+  --s2: #141921;
+  --s3: #1c2333;
+  --border: #1e2840;
+  --border2: #2a3550;
+  --cyan: #38bdf8;
+  --cyan-dim: rgba(56,189,248,0.12);
+  --green: #4ade80;
+  --green-dim: rgba(74,222,128,0.1);
+  --red: #f87171;
+  --red-dim: rgba(248,113,113,0.1);
+  --yellow: #fbbf24;
+  --yellow-dim: rgba(251,191,36,0.1);
+  --orange: #fb923c;
+  --purple: #c084fc;
+  --text: #e2e8f0;
+  --muted: #4a5878;
+  --muted2: #6b7fa3;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Outfit', sans-serif;
+}
+
+- { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+height: 100%;
+background: var(–bg);
+color: var(–text);
+font-family: var(–sans);
+overflow: hidden;
+}
+
+/* –– TOPBAR –– */
+.topbar {
+height: 52px;
+background: var(–s1);
+border-bottom: 1px solid var(–border);
+display: flex;
+align-items: center;
+padding: 0 20px;
+gap: 16px;
+position: relative;
+z-index: 100;
+flex-shrink: 0;
+}
+
+.brand {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.brand-icon {
+width: 30px; height: 30px;
+background: linear-gradient(135deg, var(–cyan), var(–purple));
+border-radius: 7px;
+display: flex; align-items: center; justify-content: center;
+font-size: 14px;
+}
+
+.brand-name {
+font-family: var(–mono);
+font-size: 13px;
+font-weight: 700;
+color: var(–cyan);
+letter-spacing: 1px;
+}
+
+.brand-version {
+font-family: var(–mono);
+font-size: 10px;
+color: var(–muted);
+background: var(–s3);
+padding: 2px 6px;
+border-radius: 4px;
+}
+
+.topbar-sep { width: 1px; height: 24px; background: var(–border); }
+
+.topbar-tabs {
+display: flex;
+gap: 4px;
+}
+
+.ttab {
+font-family: var(–mono);
+font-size: 11px;
+padding: 5px 14px;
+border-radius: 6px;
+cursor: pointer;
+color: var(–muted2);
+transition: all 0.18s;
+border: 1px solid transparent;
+letter-spacing: 0.5px;
+}
+
+.ttab:hover { color: var(–text); background: var(–s3); }
+.ttab.active { color: var(–cyan); background: var(–cyan-dim); border-color: rgba(56,189,248,0.2); }
+
+.topbar-right {
+margin-left: auto;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.btn-run {
+height: 32px;
+padding: 0 18px;
+background: var(–cyan);
+color: var(–bg);
+border: none;
+border-radius: 7px;
+font-family: var(–mono);
+font-size: 11px;
+font-weight: 700;
+cursor: pointer;
+letter-spacing: 1px;
+transition: all 0.18s;
+display: flex; align-items: center; gap: 6px;
+}
+
+.btn-run:hover { background: #7dd3fc; transform: translateY(-1px); }
+.btn-run:active { transform: translateY(0); }
+
+.btn-clear {
+height: 32px;
+padding: 0 14px;
+background: transparent;
+color: var(–muted2);
+border: 1px solid var(–border);
+border-radius: 7px;
+font-family: var(–mono);
+font-size: 11px;
+cursor: pointer;
+transition: all 0.18s;
+}
+
+.btn-clear:hover { color: var(–red); border-color: var(–red); }
+
+/* –– MAIN LAYOUT –– */
+.app-body {
+display: flex;
+height: calc(100vh - 52px);
+}
+
+/* –– LEFT PANEL: EDITOR + ERRORS –– */
+.panel-left {
+width: 420px;
+flex-shrink: 0;
+display: flex;
+flex-direction: column;
+border-right: 1px solid var(–border);
+background: var(–s1);
+}
+
+/* –– RIGHT PANEL –– */
+.panel-right {
+flex: 1;
+display: flex;
+flex-direction: column;
+}
+
+/* –– PANEL HEADER –– */
+.panel-hdr {
+height: 38px;
+display: flex;
+align-items: center;
+padding: 0 16px;
+gap: 8px;
+border-bottom: 1px solid var(–border);
+flex-shrink: 0;
+background: var(–s2);
+}
+
+.panel-hdr-title {
+font-family: var(–mono);
+font-size: 10px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–muted2);
+}
+
+.panel-hdr-badge {
+font-family: var(–mono);
+font-size: 10px;
+padding: 2px 8px;
+border-radius: 99px;
+margin-left: auto;
+}
+
+.badge-ok { background: var(–green-dim); color: var(–green); border: 1px solid rgba(74,222,128,0.2); }
+.badge-err { background: var(–red-dim); color: var(–red); border: 1px solid rgba(248,113,113,0.2); }
+.badge-warn { background: var(–yellow-dim); color: var(–yellow); border: 1px solid rgba(251,191,36,0.2); }
+.badge-info { background: var(–cyan-dim); color: var(–cyan); border: 1px solid rgba(56,189,248,0.2); }
+
+/* –– CODE EDITOR –– */
+.editor-wrap {
+flex: 1;
+position: relative;
+overflow: hidden;
+min-height: 0;
+}
+
+.editor-lines {
+position: absolute;
+left: 0; top: 0; bottom: 0;
+width: 44px;
+background: var(–s2);
+border-right: 1px solid var(–border);
+padding: 16px 0;
+overflow: hidden;
+pointer-events: none;
+z-index: 2;
+}
+
+.editor-lines .ln {
+font-family: var(–mono);
+font-size: 12px;
+color: var(–muted);
+line-height: 20px;
+text-align: right;
+padding-right: 10px;
+height: 20px;
+}
+
+.editor-lines .ln.active-ln { color: var(–cyan); }
+
+#codeEditor {
+position: absolute;
+inset: 0;
+padding: 16px 16px 16px 58px;
+background: transparent;
+color: var(–text);
+font-family: var(–mono);
+font-size: 12px;
+line-height: 20px;
+border: none;
+outline: none;
+resize: none;
+tab-size: 2;
+width: 100%;
+height: 100%;
+overflow-y: auto;
+scrollbar-width: thin;
+scrollbar-color: var(–border) transparent;
+caret-color: var(–cyan);
+white-space: pre;
+}
+
+#codeEditor::selection { background: rgba(56,189,248,0.2); }
+
+/* –– ERRORS PANEL –– */
+.errors-panel {
+height: 200px;
+flex-shrink: 0;
+display: flex;
+flex-direction: column;
+border-top: 1px solid var(–border);
+}
+
+.errors-body {
+flex: 1;
+overflow-y: auto;
+padding: 10px;
+scrollbar-width: thin;
+scrollbar-color: var(–border) transparent;
+}
+
+.error-item {
+display: flex;
+gap: 10px;
+padding: 8px 10px;
+border-radius: 7px;
+margin-bottom: 6px;
+font-size: 12px;
+align-items: flex-start;
+border: 1px solid transparent;
+cursor: pointer;
+transition: all 0.15s;
+}
+
+.error-item:hover { transform: translateX(3px); }
+
+.err-type-error { background: var(–red-dim); border-color: rgba(248,113,113,0.15); }
+.err-type-warning { background: var(–yellow-dim); border-color: rgba(251,191,36,0.15); }
+.err-type-info { background: var(–cyan-dim); border-color: rgba(56,189,248,0.15); }
+.err-type-success { background: var(–green-dim); border-color: rgba(74,222,128,0.15); }
+
+.err-icon { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+
+.err-content { flex: 1; min-width: 0; }
+
+.err-msg {
+font-family: var(–mono);
+font-size: 11px;
+line-height: 1.5;
+}
+
+.err-type-error .err-msg { color: var(–red); }
+.err-type-warning .err-msg { color: var(–yellow); }
+.err-type-info .err-msg { color: var(–cyan); }
+.err-type-success .err-msg { color: var(–green); }
+
+.err-fix {
+font-size: 11px;
+color: var(–muted2);
+margin-top: 3px;
+font-family: var(–sans);
+font-weight: 300;
+}
+
+.err-line {
+font-family: var(–mono);
+font-size: 10px;
+color: var(–muted);
+margin-left: auto;
+flex-shrink: 0;
+padding-top: 2px;
+}
+
+.no-errors {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+height: 100%;
+gap: 6px;
+color: var(–muted);
+font-size: 13px;
+}
+
+/* –– RIGHT: PREVIEW + SIDEBAR –– */
+.panel-right-inner {
+display: flex;
+flex: 1;
+min-height: 0;
+}
+
+/* –– PREVIEW –– */
+.preview-area {
+flex: 1;
+display: flex;
+flex-direction: column;
+min-width: 0;
+}
+
+.preview-toolbar {
+height: 38px;
+background: var(–s2);
+border-bottom: 1px solid var(–border);
+display: flex;
+align-items: center;
+padding: 0 16px;
+gap: 8px;
+flex-shrink: 0;
+}
+
+.preview-dots { display: flex; gap: 5px; }
+.preview-dots span { width: 10px; height: 10px; border-radius: 50%; }
+.pd1 { background: #ff5f57; }
+.pd2 { background: #febc2e; }
+.pd3 { background: #28c840; }
+
+.preview-url {
+flex: 1;
+background: var(–s3);
+border: 1px solid var(–border);
+border-radius: 6px;
+height: 24px;
+padding: 0 10px;
+font-family: var(–mono);
+font-size: 10px;
+color: var(–muted2);
+display: flex;
+align-items: center;
+max-width: 280px;
+}
+
+.preview-size-btns {
+display: flex;
+gap: 4px;
+margin-left: auto;
+}
+
+.size-btn {
+font-family: var(–mono);
+font-size: 10px;
+padding: 3px 8px;
+border-radius: 4px;
+cursor: pointer;
+color: var(–muted);
+background: transparent;
+border: 1px solid transparent;
+transition: all 0.15s;
+}
+.size-btn:hover { color: var(–text); background: var(–s3); }
+.size-btn.active { color: var(–cyan); background: var(–cyan-dim); border-color: rgba(56,189,248,0.2); }
+
+.preview-canvas-wrap {
+flex: 1;
+display: flex;
+align-items: flex-start;
+justify-content: center;
+overflow: auto;
+padding: 24px;
+background: var(–bg);
+position: relative;
+scrollbar-width: thin;
+scrollbar-color: var(–border) transparent;
+}
+
+.preview-canvas-wrap::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background-image:
+linear-gradient(rgba(56,189,248,0.02) 1px, transparent 1px),
+linear-gradient(90deg, rgba(56,189,248,0.02) 1px, transparent 1px);
+background-size: 24px 24px;
+pointer-events: none;
+}
+
+#previewFrame {
+background: white;
+border-radius: 10px;
+box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 32px 80px rgba(0,0,0,0.6);
+transition: width 0.3s ease;
+overflow: hidden;
+min-height: 200px;
+width: 100%;
+max-width: 100%;
+position: relative;
+z-index: 1;
+}
+
+/* –– RIGHT SIDEBAR –– */
+.right-sidebar {
+width: 280px;
+flex-shrink: 0;
+border-left: 1px solid var(–border);
+display: flex;
+flex-direction: column;
+background: var(–s1);
+overflow: hidden;
+}
+
+.sidebar-tabs {
+display: flex;
+border-bottom: 1px solid var(–border);
+flex-shrink: 0;
+}
+
+.stab {
+flex: 1;
+font-family: var(–mono);
+font-size: 10px;
+letter-spacing: 1px;
+text-transform: uppercase;
+padding: 10px 0;
+text-align: center;
+cursor: pointer;
+color: var(–muted);
+border-bottom: 2px solid transparent;
+transition: all 0.18s;
+background: transparent;
+border-top: none;
+border-left: none;
+border-right: none;
+}
+
+.stab:hover { color: var(–text); }
+.stab.active { color: var(–cyan); border-bottom-color: var(–cyan); }
+
+.sidebar-pane { display: none; flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(–border) transparent; }
+.sidebar-pane.active { display: flex; flex-direction: column; }
+
+/* –– EXAMPLES –– */
+.examples-list { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+.ex-card {
+background: var(–s2);
+border: 1px solid var(–border);
+border-radius: 10px;
+padding: 12px 14px;
+cursor: pointer;
+transition: all 0.18s;
+}
+
+.ex-card:hover { border-color: var(–cyan); background: var(–s3); transform: translateX(2px); }
+
+.ex-title {
+font-size: 13px;
+font-weight: 600;
+color: var(–text);
+margin-bottom: 4px;
+}
+
+.ex-desc { font-size: 11px; color: var(–muted2); line-height: 1.5; font-weight: 300; }
+
+.ex-tags {
+display: flex;
+gap: 4px;
+margin-top: 8px;
+flex-wrap: wrap;
+}
+
+.ex-tag {
+font-family: var(–mono);
+font-size: 9px;
+padding: 2px 7px;
+border-radius: 99px;
+background: var(–s3);
+color: var(–muted2);
+border: 1px solid var(–border);
+}
+
+/* –– GUIDE –– */
+.guide-body { padding: 16px 14px; }
+
+.guide-section { margin-bottom: 20px; }
+
+.guide-heading {
+font-family: var(–mono);
+font-size: 10px;
+color: var(–cyan);
+letter-spacing: 2px;
+text-transform: uppercase;
+margin-bottom: 10px;
+padding-bottom: 6px;
+border-bottom: 1px solid var(–border);
+}
+
+.guide-item {
+display: flex;
+gap: 8px;
+margin-bottom: 8px;
+font-size: 12px;
+line-height: 1.6;
+color: #9baec8;
+}
+
+.guide-item .gi-prop {
+font-family: var(–mono);
+font-size: 11px;
+color: var(–orange);
+flex-shrink: 0;
+background: rgba(251,146,60,0.08);
+padding: 1px 6px;
+border-radius: 4px;
+height: fit-content;
+}
+
+.guide-item .gi-val {
+font-family: var(–mono);
+font-size: 11px;
+color: var(–purple);
+background: rgba(192,132,252,0.08);
+padding: 1px 6px;
+border-radius: 4px;
+}
+
+.prop-row {
+display: flex;
+align-items: flex-start;
+gap: 8px;
+padding: 8px 0;
+border-bottom: 1px solid var(–border);
+font-size: 12px;
+}
+
+.prop-row:last-child { border-bottom: none; }
+
+.pr-name {
+font-family: var(–mono);
+font-size: 11px;
+color: var(–cyan);
+width: 110px;
+flex-shrink: 0;
+}
+
+.pr-desc { color: var(–muted2); line-height: 1.5; font-weight: 300; }
+
+/* –– PROPERTIES PANEL –– */
+.props-body { padding: 12px; }
+
+.prop-group { margin-bottom: 16px; }
+
+.pg-title {
+font-family: var(–mono);
+font-size: 10px;
+color: var(–muted);
+letter-spacing: 2px;
+text-transform: uppercase;
+margin-bottom: 8px;
+}
+
+.prop-field {
+display: flex;
+align-items: center;
+gap: 8px;
+margin-bottom: 8px;
+}
+
+.pf-label {
+font-size: 11px;
+color: var(–muted2);
+width: 80px;
+flex-shrink: 0;
+font-family: var(–mono);
+}
+
+.pf-input {
+flex: 1;
+height: 28px;
+background: var(–s3);
+border: 1px solid var(–border);
+border-radius: 6px;
+color: var(–text);
+font-family: var(–mono);
+font-size: 11px;
+padding: 0 10px;
+outline: none;
+transition: border-color 0.15s;
+}
+
+.pf-input:focus { border-color: var(–cyan); }
+
+.pf-color {
+width: 28px;
+height: 28px;
+border-radius: 6px;
+border: 1px solid var(–border);
+cursor: pointer;
+overflow: hidden;
+padding: 0;
+background: none;
+}
+
+.btn-inject {
+width: 100%;
+height: 32px;
+background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(192,132,252,0.15));
+border: 1px solid rgba(56,189,248,0.25);
+border-radius: 7px;
+color: var(–cyan);
+font-family: var(–mono);
+font-size: 11px;
+cursor: pointer;
+transition: all 0.18s;
+letter-spacing: 0.5px;
+}
+
+.btn-inject:hover { background: var(–cyan-dim); transform: translateY(-1px); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(–border2); border-radius: 99px; }
+</style>
+
+</head>
+<body>
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-icon">⬡</div>
+    <span class="brand-name">FRAME.BUILD</span>
+    <span class="brand-version">v1.0</span>
+  </div>
+  <div class="topbar-sep"></div>
+  <div class="topbar-tabs">
+    <div class="ttab active" onclick="setMode('html')">HTML+CSS</div>
+    <div class="ttab" onclick="setMode('css')">CSS Only</div>
+  </div>
+  <div class="topbar-right">
+    <button class="btn-clear" onclick="clearEditor()">✕ Xoá</button>
+    <button class="btn-run" onclick="runCode()">▶ Chạy</button>
+  </div>
+</div>
+
+<!-- APP BODY -->
+
+<div class="app-body">
+
+  <!-- LEFT: EDITOR + ERRORS -->
+
+  <div class="panel-left">
+    <!-- Editor -->
+    <div class="panel-hdr">
+      <span class="panel-hdr-title">// Editor</span>
+      <span style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-left:8px" id="cursorPos">Ln 1, Col 1</span>
+      <span class="panel-hdr-badge badge-info" id="modeLabel">HTML+CSS</span>
+    </div>
+    <div class="editor-wrap">
+      <div class="editor-lines" id="lineNumbers"></div>
+      <textarea id="codeEditor" spellcheck="false" autocorrect="off" autocapitalize="off"
+        placeholder="// Viết HTML/CSS của bạn ở đây..."
+        oninput="onEditorInput()"
+        onkeydown="handleTab(event)"
+        onscroll="syncScroll()"
+        onclick="updateCursor()"
+        onkeyup="updateCursor()"
+      ></textarea>
+    </div>
+
+```
+<!-- Errors -->
+<div class="errors-panel">
+  <div class="panel-hdr">
+    <span class="panel-hdr-title">// Chẩn đoán</span>
+    <span class="panel-hdr-badge badge-ok" id="errorBadge">✓ OK</span>
+  </div>
+  <div class="errors-body" id="errorsBody">
+    <div class="no-errors">
+      <span style="font-size:24px">🔍</span>
+      <span>Chưa có lỗi nào</span>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- RIGHT -->
+
+  <div class="panel-right">
+    <div class="panel-right-inner">
+
+```
+  <!-- PREVIEW -->
+  <div class="preview-area">
+    <div class="preview-toolbar">
+      <div class="preview-dots">
+        <span class="pd1"></span><span class="pd2"></span><span class="pd3"></span>
+      </div>
+      <div class="preview-url">localhost / preview</div>
+      <div class="preview-size-btns">
+        <button class="size-btn active" onclick="setSize('full', this)">Full</button>
+        <button class="size-btn" onclick="setSize('tablet', this)">Tablet</button>
+        <button class="size-btn" onclick="setSize('mobile', this)">Mobile</button>
+      </div>
+    </div>
+    <div class="preview-canvas-wrap">
+      <div id="previewFrame"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDEBAR -->
+  <div class="right-sidebar">
+    <div class="sidebar-tabs">
+      <button class="stab active" onclick="setSTab('examples', this)">Mẫu</button>
+      <button class="stab" onclick="setSTab('guide', this)">Hướng dẫn</button>
+      <button class="stab" onclick="setSTab('props', this)">Tạo nhanh</button>
+    </div>
+
+    <!-- EXAMPLES -->
+    <div class="sidebar-pane active" id="pane-examples">
+      <div class="examples-list" id="examplesList"></div>
+    </div>
+
+    <!-- GUIDE -->
+    <div class="sidebar-pane" id="pane-guide">
+      <div class="guide-body">
+        <div class="guide-section">
+          <div class="guide-heading">Box Model</div>
+          <div class="prop-row"><div class="pr-name">width / height</div><div class="pr-desc">Kích thước phần tử. Dùng px, %, vw/vh, em</div></div>
+          <div class="prop-row"><div class="pr-name">padding</div><div class="pr-desc">Khoảng trống bên trong (giữa nội dung và viền)</div></div>
+          <div class="prop-row"><div class="pr-name">margin</div><div class="pr-desc">Khoảng cách bên ngoài (giữa các phần tử)</div></div>
+          <div class="prop-row"><div class="pr-name">border</div><div class="pr-desc">Viền: <code style="color:var(--cyan)">1px solid #000</code></div></div>
+          <div class="prop-row"><div class="pr-name">border-radius</div><div class="pr-desc">Bo góc: <code style="color:var(--cyan)">8px</code> hoặc <code style="color:var(--cyan)">50%</code> = tròn</div></div>
+        </div>
+        <div class="guide-section">
+          <div class="guide-heading">Màu sắc & Nền</div>
+          <div class="prop-row"><div class="pr-name">background</div><div class="pr-desc">Màu nền: <code style="color:var(--cyan)">#ff0000</code>, <code style="color:var(--cyan)">rgb()</code>, <code style="color:var(--cyan)">hsl()</code></div></div>
+          <div class="prop-row"><div class="pr-name">color</div><div class="pr-desc">Màu chữ</div></div>
+          <div class="prop-row"><div class="pr-name">opacity</div><div class="pr-desc">Độ trong suốt: 0 (trong) → 1 (đục)</div></div>
+          <div class="prop-row"><div class="pr-name">box-shadow</div><div class="pr-desc"><code style="color:var(--cyan)">0 4px 20px rgba(0,0,0,0.3)</code></div></div>
+        </div>
+        <div class="guide-section">
+          <div class="guide-heading">Flexbox Layout</div>
+          <div class="prop-row"><div class="pr-name">display:flex</div><div class="pr-desc">Bật chế độ flex cho container</div></div>
+          <div class="prop-row"><div class="pr-name">justify-content</div><div class="pr-desc">Căn chỉnh theo chiều ngang: <code style="color:var(--cyan)">center</code>, <code style="color:var(--cyan)">space-between</code></div></div>
+          <div class="prop-row"><div class="pr-name">align-items</div><div class="pr-desc">Căn chỉnh theo chiều dọc: <code style="color:var(--cyan)">center</code>, <code style="color:var(--cyan)">stretch</code></div></div>
+          <div class="prop-row"><div class="pr-name">gap</div><div class="pr-desc">Khoảng cách giữa các phần tử con</div></div>
+          <div class="prop-row"><div class="pr-name">flex-direction</div><div class="pr-desc"><code style="color:var(--cyan)">row</code> = ngang | <code style="color:var(--cyan)">column</code> = dọc</div></div>
+        </div>
+        <div class="guide-section">
+          <div class="guide-heading">Typography</div>
+          <div class="prop-row"><div class="pr-name">font-size</div><div class="pr-desc">Cỡ chữ: <code style="color:var(--cyan)">16px</code>, <code style="color:var(--cyan)">1.2rem</code></div></div>
+          <div class="prop-row"><div class="pr-name">font-weight</div><div class="pr-desc">Độ đậm: 100–900 hoặc <code style="color:var(--cyan)">bold</code></div></div>
+          <div class="prop-row"><div class="pr-name">text-align</div><div class="pr-desc"><code style="color:var(--cyan)">left</code> | <code style="color:var(--cyan)">center</code> | <code style="color:var(--cyan)">right</code></div></div>
+          <div class="prop-row"><div class="pr-name">line-height</div><div class="pr-desc">Chiều cao dòng: <code style="color:var(--cyan)">1.5</code> = 150%</div></div>
+          <div class="prop-row"><div class="pr-name">letter-spacing</div><div class="pr-desc">Khoảng cách chữ: <code style="color:var(--cyan)">2px</code></div></div>
+        </div>
+        <div class="guide-section">
+          <div class="guide-heading">Positioning</div>
+          <div class="prop-row"><div class="pr-name">position</div><div class="pr-desc"><code style="color:var(--cyan)">relative</code> | <code style="color:var(--cyan)">absolute</code> | <code style="color:var(--cyan)">fixed</code></div></div>
+          <div class="prop-row"><div class="pr-name">top/left/...</div><div class="pr-desc">Tọa độ khi dùng position: absolute/fixed</div></div>
+          <div class="prop-row"><div class="pr-name">z-index</div><div class="pr-desc">Thứ tự xếp chồng: số lớn hơn = trên cùng</div></div>
+          <div class="prop-row"><div class="pr-name">overflow</div><div class="pr-desc"><code style="color:var(--cyan)">hidden</code> | <code style="color:var(--cyan)">auto</code> | <code style="color:var(--cyan)">scroll</code></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROPS / QUICK INSERT -->
+    <div class="sidebar-pane" id="pane-props">
+      <div class="props-body">
+        <div class="prop-group">
+          <div class="pg-title">Kích thước</div>
+          <div class="prop-field">
+            <span class="pf-label">width</span>
+            <input class="pf-input" id="pf-width" value="200px" placeholder="200px">
+          </div>
+          <div class="prop-field">
+            <span class="pf-label">height</span>
+            <input class="pf-input" id="pf-height" value="100px" placeholder="100px">
+          </div>
+          <div class="prop-field">
+            <span class="pf-label">padding</span>
+            <input class="pf-input" id="pf-padding" value="16px" placeholder="16px">
+          </div>
+          <div class="prop-field">
+            <span class="pf-label">border-r</span>
+            <input class="pf-input" id="pf-radius" value="8px" placeholder="8px">
+          </div>
+        </div>
+        <div class="prop-group">
+          <div class="pg-title">Màu sắc</div>
+          <div class="prop-field">
+            <span class="pf-label">background</span>
+            <input class="pf-color" type="color" id="pf-bg" value="#3b82f6">
+            <input class="pf-input" id="pf-bg-text" value="#3b82f6" style="flex:1">
+          </div>
+          <div class="prop-field">
+            <span class="pf-label">color</span>
+            <input class="pf-color" type="color" id="pf-color" value="#ffffff">
+            <input class="pf-input" id="pf-color-text" value="#ffffff" style="flex:1">
+          </div>
+        </div>
+        <div class="prop-group">
+          <div class="pg-title">Chữ</div>
+          <div class="prop-field">
+            <span class="pf-label">font-size</span>
+            <input class="pf-input" id="pf-fontsize" value="14px" placeholder="14px">
+          </div>
+          <div class="prop-field">
+            <span class="pf-label">font-weight</span>
+            <input class="pf-input" id="pf-fontweight" value="400" placeholder="400">
+          </div>
+          <div class="prop-field">
+            <span class="pf-label">text-align</span>
+            <input class="pf-input" id="pf-textalign" value="left" placeholder="left">
+          </div>
+        </div>
+        <div class="prop-group">
+          <div class="pg-title">Viền</div>
+          <div class="prop-field">
+            <span class="pf-label">border</span>
+            <input class="pf-input" id="pf-border" value="1px solid #ccc" placeholder="1px solid #ccc">
+          </div>
+          <div class="prop-field">
+            <span class="pf-label">box-shadow</span>
+            <input class="pf-input" id="pf-shadow" value="" placeholder="0 4px 20px ...">
+          </div>
+        </div>
+        <button class="btn-inject" onclick="injectProps()">⬆ Chèn vào Editor</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+```
+
+  </div>
+
+</div>
+
+<script>
+// ========== EXAMPLES ==========
+const examples = [
+  {
+    title: "Card đơn giản",
+    desc: "Frame card có ảnh, tiêu đề, mô tả và nút CTA",
+    tags: ["card", "flex", "button"],
+    code: `<div style="
+  width: 280px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  overflow: hidden;
+  font-family: sans-serif;
+">
+  <div style="
+    height: 140px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+  ">🎨</div>
+  <div style="padding: 20px;">
+    <h3 style="
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 8px;
+    ">Tiêu đề card</h3>
+    <p style="
+      font-size: 14px;
+      color: #64748b;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    ">Mô tả ngắn về nội dung của card này. Có thể điều chỉnh màu sắc và kích thước.</p>
+    <button style="
+      width: 100%;
+      padding: 10px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    ">Xem thêm →</button>
+  </div>
+</div>`
+  },
+  {
+    title: "Navbar",
+    desc: "Thanh điều hướng ngang với logo và menu",
+    tags: ["nav", "flex", "layout"],
+    code: `<nav style="
+  width: 100%;
+  height: 60px;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 32px;
+  font-family: sans-serif;
+">
+  <div style="
+    font-size: 18px;
+    font-weight: 800;
+    color: #38bdf8;
+    letter-spacing: -0.5px;
+  ">⬡ BrandName</div>
+
+  <div style="
+    display: flex;
+    gap: 4px;
+    flex: 1;
+  ">
+    <a href="#" style="
+      color: #94a3b8;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 0.2s;
+    " onmouseover="this.style.color='#e2e8f0';this.style.background='#1e293b'"
+       onmouseout="this.style.color='#94a3b8';this.style.background='transparent'">Trang chủ</a>
+    <a href="#" style="
+      color: #94a3b8;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+    " onmouseover="this.style.color='#e2e8f0';this.style.background='#1e293b'"
+       onmouseout="this.style.color='#94a3b8';this.style.background='transparent'">Sản phẩm</a>
+    <a href="#" style="
+      color: #94a3b8;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+    " onmouseover="this.style.color='#e2e8f0';this.style.background='#1e293b'"
+       onmouseout="this.style.color='#94a3b8';this.style.background='transparent'">Về chúng tôi</a>
+  </div>
+
+  <button style="
+    padding: 8px 18px;
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  ">Đăng nhập</button>
+</nav>`
+  },
+  {
+    title: "Button Pack",
+    desc: "Các kiểu button phổ biến",
+    tags: ["button", "states"],
+    code: `<div style="
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 24px;
+  background: #f8fafc;
+  font-family: sans-serif;
+  align-items: center;
+">
+  <!-- Primary -->
+  <button style="
+    padding: 10px 22px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(59,130,246,0.4);
+  ">Primary</button>
+
+  <!-- Outline -->
+  <button style="
+    padding: 10px 22px;
+    background: transparent;
+    color: #3b82f6;
+    border: 2px solid #3b82f6;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  ">Outline</button>
+
+  <!-- Danger -->
+  <button style="
+    padding: 10px 22px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  ">Danger</button>
+
+  <!-- Ghost -->
+  <button style="
+    padding: 10px 22px;
+    background: #f1f5f9;
+    color: #475569;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  ">Ghost</button>
+
+  <!-- Pill -->
+  <button style="
+    padding: 10px 24px;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: white;
+    border: none;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  ">Pill 🔥</button>
+
+  <!-- Icon -->
+  <button style="
+    width: 40px; height: 40px;
+    background: #1e293b;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  ">★</button>
+</div>`
+  },
+  {
+    title: "Input Form",
+    desc: "Form đăng nhập đẹp với validation style",
+    tags: ["form", "input", "login"],
+    code: `<div style="
+  width: 360px;
+  background: white;
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+  font-family: sans-serif;
+">
+  <h2 style="
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+  ">Đăng nhập</h2>
+  <p style="font-size:13px;color:#94a3b8;margin-bottom:28px">Chào mừng trở lại!</p>
+
+  <label style="
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  ">Email</label>
+  <input type="email" placeholder="ban@email.com" style="
+    width: 100%;
+    height: 44px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0 14px;
+    font-size: 14px;
+    color: #0f172a;
+    outline: none;
+    margin-bottom: 16px;
+    box-sizing: border-box;
+  ">
+
+  <label style="
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  ">Mật khẩu</label>
+  <input type="password" placeholder="••••••••" style="
+    width: 100%;
+    height: 44px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0 14px;
+    font-size: 14px;
+    color: #0f172a;
+    outline: none;
+    margin-bottom: 24px;
+    box-sizing: border-box;
+  ">
+
+  <button style="
+    width: 100%;
+    height: 46px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(99,102,241,0.35);
+  ">Đăng nhập →</button>
+
+  <p style="text-align:center;font-size:13px;color:#94a3b8;margin-top:16px">
+    Chưa có tài khoản? <a href="#" style="color:#3b82f6;text-decoration:none;font-weight:600">Đăng ký</a>
+  </p>
+</div>`
+  },
+  {
+    title: "Profile Badge",
+    desc: "Avatar + tên + role + stats",
+    tags: ["profile", "avatar", "card"],
+    code: `<div style="
+  width: 260px;
+  background: linear-gradient(160deg, #1e293b, #0f172a);
+  border-radius: 20px;
+  padding: 28px 24px;
+  font-family: sans-serif;
+  border: 1px solid #334155;
+  text-align: center;
+">
+  <div style="
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 0 0 4px rgba(56,189,248,0.2);
+  ">👤</div>
+
+  <h3 style="color:#e2e8f0;font-size:18px;font-weight:700;margin-bottom:4px">Nguyễn Văn A</h3>
+  <span style="
+    background: rgba(56,189,248,0.1);
+    color: #38bdf8;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    border: 1px solid rgba(56,189,248,0.2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+  ">Frontend Dev</span>
+
+  <div style="
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+  ">
+    <div>
+      <div style="color:#e2e8f0;font-size:20px;font-weight:800">42</div>
+      <div style="color:#475569;font-size:11px">Projects</div>
+    </div>
+    <div>
+      <div style="color:#e2e8f0;font-size:20px;font-weight:800">1.2k</div>
+      <div style="color:#475569;font-size:11px">Commits</div>
+    </div>
+    <div>
+      <div style="color:#e2e8f0;font-size:20px;font-weight:800">8.5</div>
+      <div style="color:#475569;font-size:11px">Rating</div>
+    </div>
+  </div>
+</div>`
+  },
+  {
+    title: "Toast / Notification",
+    desc: "Các loại thông báo popup",
+    tags: ["toast", "alert", "notification"],
+    code: `<div style="
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  background: #f1f5f9;
+  font-family: sans-serif;
+  min-height: 200px;
+">
+  <!-- Success -->
+  <div style="
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: white;
+    border-left: 4px solid #4ade80;
+    border-radius: 0 10px 10px 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  ">
+    <span style="font-size:18px">✅</span>
+    <div>
+      <div style="font-size:14px;font-weight:600;color:#166534">Thành công!</div>
+      <div style="font-size:12px;color:#4b5563">Dữ liệu đã được lưu.</div>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div style="
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: white;
+    border-left: 4px solid #f87171;
+    border-radius: 0 10px 10px 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  ">
+    <span style="font-size:18px">❌</span>
+    <div>
+      <div style="font-size:14px;font-weight:600;color:#991b1b">Lỗi!</div>
+      <div style="font-size:12px;color:#4b5563">Không thể kết nối máy chủ.</div>
+    </div>
+  </div>
+
+  <!-- Warning -->
+  <div style="
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: white;
+    border-left: 4px solid #fbbf24;
+    border-radius: 0 10px 10px 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  ">
+    <span style="font-size:18px">⚠️</span>
+    <div>
+      <div style="font-size:14px;font-weight:600;color:#92400e">Cảnh báo</div>
+      <div style="font-size:12px;color:#4b5563">Phiên đăng nhập sắp hết hạn.</div>
+    </div>
+  </div>
+
+  <!-- Info -->
+  <div style="
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: white;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 10px 10px 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  ">
+    <span style="font-size:18px">ℹ️</span>
+    <div>
+      <div style="font-size:14px;font-weight:600;color:#0369a1">Thông tin</div>
+      <div style="font-size:12px;color:#4b5563">Phiên bản mới đã có sẵn.</div>
+    </div>
+  </div>
+</div>`
+  },
+  {
+    title: "Pricing Card",
+    desc: "Card giá theo 3 gói dịch vụ",
+    tags: ["pricing", "grid", "card"],
+    code: `<div style="
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  font-family: sans-serif;
+  flex-wrap: wrap;
+  justify-content: center;
+">
+  <!-- Free -->
+  <div style="
+    width: 180px;
+    background: white;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+  ">
+    <div style="font-size:12px;font-weight:700;color:#64748b;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px">Free</div>
+    <div style="font-size:36px;font-weight:800;color:#0f172a">$0<span style="font-size:14px;color:#94a3b8">/mo</span></div>
+    <hr style="border:none;border-top:1px solid #f1f5f9;margin:16px 0">
+    <div style="font-size:12px;color:#64748b;line-height:2">✓ 3 dự án<br>✓ 1GB lưu trữ<br>✗ Hỗ trợ</div>
+    <button style="width:100%;margin-top:16px;padding:8px;border:1.5px solid #e2e8f0;background:white;border-radius:8px;font-size:13px;cursor:pointer;color:#475569">Bắt đầu</button>
+  </div>
+
+  <!-- Pro (highlighted) -->
+  <div style="
+    width: 180px;
+    background: linear-gradient(160deg, #3b82f6, #6366f1);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    transform: scale(1.05);
+    box-shadow: 0 12px 40px rgba(99,102,241,0.4);
+  ">
+    <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px">Pro ⭐</div>
+    <div style="font-size:36px;font-weight:800;color:white">$12<span style="font-size:14px;color:rgba(255,255,255,0.7)">/mo</span></div>
+    <hr style="border:none;border-top:1px solid rgba(255,255,255,0.2);margin:16px 0">
+    <div style="font-size:12px;color:rgba(255,255,255,0.8);line-height:2">✓ Không giới hạn<br>✓ 100GB<br>✓ 24/7 hỗ trợ</div>
+    <button style="width:100%;margin-top:16px;padding:8px;border:none;background:white;border-radius:8px;font-size:13px;cursor:pointer;color:#6366f1;font-weight:700">Dùng thử</button>
+  </div>
+
+  <!-- Enterprise -->
+  <div style="
+    width: 180px;
+    background: white;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+  ">
+    <div style="font-size:12px;font-weight:700;color:#64748b;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px">Team</div>
+    <div style="font-size:36px;font-weight:800;color:#0f172a">$49<span style="font-size:14px;color:#94a3b8">/mo</span></div>
+    <hr style="border:none;border-top:1px solid #f1f5f9;margin:16px 0">
+    <div style="font-size:12px;color:#64748b;line-height:2">✓ Nhiều thành viên<br>✓ Unlimited<br>✓ SLA 99.9%</div>
+    <button style="width:100%;margin-top:16px;padding:8px;border:1.5px solid #e2e8f0;background:white;border-radius:8px;font-size:13px;cursor:pointer;color:#475569">Liên hệ</button>
+  </div>
+</div>`
+  },
+  {
+    title: "Dark Dashboard Widget",
+    desc: "Stat widget kiểu dashboard tối",
+    tags: ["dashboard", "dark", "stats"],
+    code: `<div style="
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 20px;
+  background: #0f172a;
+  font-family: sans-serif;
+">
+  <div style="
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 18px;
+  ">
+    <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Người dùng</div>
+    <div style="font-size:28px;font-weight:800;color:#e2e8f0">12,483</div>
+    <div style="font-size:12px;color:#4ade80;margin-top:6px">▲ +14.2% tuần này</div>
+  </div>
+
+  <div style="
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 18px;
+  ">
+    <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Doanh thu</div>
+    <div style="font-size:28px;font-weight:800;color:#e2e8f0">$8.4k</div>
+    <div style="font-size:12px;color:#f87171;margin-top:6px">▼ -3.1% tuần này</div>
+  </div>
+
+  <div style="
+    background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(129,140,248,0.12));
+    border: 1px solid rgba(56,189,248,0.2);
+    border-radius: 14px;
+    padding: 18px;
+    grid-column: span 2;
+  ">
+    <div style="font-size:11px;color:#38bdf8;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Tiến độ tháng</div>
+    <div style="background:rgba(255,255,255,0.08);border-radius:99px;height:8px;overflow:hidden">
+      <div style="width:68%;height:100%;background:linear-gradient(90deg,#38bdf8,#818cf8);border-radius:99px"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:8px">
+      <span style="font-size:12px;color:#64748b">Mục tiêu: $12,000</span>
+      <span style="font-size:12px;color:#38bdf8;font-weight:700">68%</span>
+    </div>
+  </div>
+</div>`
+  }
+];
+
+// ========== RENDER EXAMPLES ==========
+function renderExamples() {
+  const list = document.getElementById('examplesList');
+  list.innerHTML = examples.map((ex, i) => `
+    <div class="ex-card" onclick="loadExample(${i})">
+      <div class="ex-title">${ex.title}</div>
+      <div class="ex-desc">${ex.desc}</div>
+      <div class="ex-tags">${ex.tags.map(t => `<span class="ex-tag">${t}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+
+function loadExample(i) {
+  const editor = document.getElementById('codeEditor');
+  editor.value = examples[i].code;
+  updateLineNumbers();
+  runCode();
+}
+
+// ========== EDITOR ==========
+function updateLineNumbers() {
+  const editor = document.getElementById('codeEditor');
+  const lines = editor.value.split('\n');
+  const lineEl = document.getElementById('lineNumbers');
+  lineEl.innerHTML = lines.map((_, i) => `<div class="ln">${i + 1}</div>`).join('');
+}
+
+function syncScroll() {
+  const editor = document.getElementById('codeEditor');
+  const lineEl = document.getElementById('lineNumbers');
+  lineEl.scrollTop = editor.scrollTop;
+}
+
+function handleTab(e) {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const ta = e.target;
+    const start = ta.selectionStart;
+    const end = ta.selectionEnd;
+    ta.value = ta.value.substring(0, start) + '  ' + ta.value.substring(end);
+    ta.selectionStart = ta.selectionEnd = start + 2;
+    onEditorInput();
+  }
+}
+
+function updateCursor() {
+  const ta = document.getElementById('codeEditor');
+  const text = ta.value.substring(0, ta.selectionStart);
+  const lines = text.split('\n');
+  const ln = lines.length;
+  const col = lines[lines.length - 1].length + 1;
+  document.getElementById('cursorPos').textContent = `Ln ${ln}, Col ${col}`;
+}
+
+function onEditorInput() {
+  updateLineNumbers();
+  checkErrors();
+  // auto-run with debounce
+  clearTimeout(window._autoRun);
+  window._autoRun = setTimeout(runCode, 800);
+}
+
+// ========== ERROR CHECKER ==========
+function checkErrors() {
+  const code = document.getElementById('codeEditor').value;
+  const errors = [];
+
+  if (!code.trim()) {
+    showNoErrors();
+    return;
+  }
+
+  const lines = code.split('\n');
+
+  // Check unclosed tags
+  const openTags = [];
+  const selfClosing = ['br','hr','img','input','meta','link','area','base','col','embed','param','source','track','wbr'];
+  lines.forEach((line, li) => {
+    const openMatches = line.matchAll(/<([a-zA-Z][a-zA-Z0-9]*)[^>]*(?<!\/)/g);
+    for (const m of openMatches) {
+      const tag = m[1].toLowerCase();
+      if (!selfClosing.includes(tag) && !line.includes('</')) {
+        // rough check
+      }
+    }
+
+    // Missing quotes in attributes
+    const missingQuote = line.match(/\s\w+=(?!["'])[^\s>]+/);
+    if (missingQuote) {
+      errors.push({
+        type: 'warning',
+        icon: '⚠',
+        msg: `Thuộc tính thiếu dấu ngoặc kép`,
+        fix: `Dùng: attribute="value" thay vì attribute=value`,
+        line: li + 1
+      });
+    }
+
+    // Inline style missing semicolon (heuristic)
+    const styleMatch = line.match(/style="([^"]*)"/);
+    if (styleMatch) {
+      const styles = styleMatch[1];
+      const props = styles.split(';').map(s => s.trim()).filter(Boolean);
+      props.forEach(p => {
+        if (!p.includes(':')) {
+          errors.push({
+            type: 'error',
+            icon: '✕',
+            msg: `CSS sai cú pháp: "${p.substring(0,40)}"`,
+            fix: `CSS cần dấu hai chấm: property: value`,
+            line: li + 1
+          });
+        }
+      });
+    }
+
+    // Unclosed tag check (simple)
+    const openCount = (line.match(/<[a-zA-Z]/g) || []).length;
+    const closeCount = (line.match(/<\/[a-zA-Z]/g) || []).length;
+    const selfCount = (line.match(/<[a-zA-Z][^>]*\/>/g) || []).length;
+
+    // Check px/% in wrong place
+    if (line.includes('width=') && !line.includes('style=')) {
+      const widthAttr = line.match(/width=["']?([^"'\s>]+)/);
+      if (widthAttr && (widthAttr[1].includes('px') || widthAttr[1].includes('%'))) {
+        errors.push({
+          type: 'info',
+          icon: 'ℹ',
+          msg: `Dùng style để set kích thước bằng px/%`,
+          fix: `Dùng: style="width: ${widthAttr[1]}" thay vì width="${widthAttr[1]}"`,
+          line: li + 1
+        });
+      }
+    }
+
+    // Check color not in style
+    if (line.includes('color=') && !line.includes('style=')) {
+      errors.push({
+        type: 'warning',
+        icon: '⚠',
+        msg: `Thuộc tính color= đã lỗi thời`,
+        fix: `Dùng style="color: red" thay vì color="red"`,
+        line: li + 1
+      });
+    }
+  });
+
+  // Check for common CSS mistakes in style tags
+  const styleTagMatch = code.match(/<style>([\s\S]*?)<\/style>/);
+  if (styleTagMatch) {
+    const css = styleTagMatch[1];
+    const cssLines = css.split('\n');
+    cssLines.forEach((line, li) => {
+      // Missing colon
+      if (line.trim() && !line.includes('{') && !line.includes('}') && !line.includes(':') && !line.trim().startsWith('/*')) {
+        if (line.trim().match(/^\s*[a-z-]+\s+[^{]/)) {
+          errors.push({
+            type: 'error',
+            icon: '✕',
+            msg: `CSS thiếu dấu ":" → "${line.trim().substring(0,40)}"`,
+            fix: `Cú pháp đúng: property: value;`,
+            line: li + 1
+          });
+        }
+      }
+      // Missing semicolon (heuristic: line ends with value, no semicolon)
+      const trimmed = line.trim();
+      if (trimmed.includes(':') && !trimmed.endsWith(';') && !trimmed.endsWith('{') && !trimmed.endsWith('}') && trimmed.length > 1) {
+        errors.push({
+          type: 'warning',
+          icon: '⚠',
+          msg: `CSS có thể thiếu dấu ";" → "${trimmed.substring(0,40)}"`,
+          fix: `Thêm dấu chấm phẩy: property: value;`,
+          line: li + 1
+        });
+      }
+    });
+  }
+
+  // Tips/best practices
+  if (!errors.some(e => e.type === 'error')) {
+    if (code.includes('display: flex') || code.includes('display:flex')) {
+      errors.push({ type: 'info', icon: '💡', msg: `Flexbox phát hiện`, fix: `Dùng gap, justify-content, align-items để căn chỉnh phần tử`, line: null });
+    }
+    if (code.includes('position: absolute') || code.includes('position:absolute')) {
+      errors.push({ type: 'info', icon: '💡', msg: `position: absolute phát hiện`, fix: `Đảm bảo parent có position: relative để neo đúng vị trí`, line: null });
+    }
+    if (!errors.length) {
+      errors.push({ type: 'success', icon: '✓', msg: `Code hợp lệ! Không phát hiện lỗi nào.`, fix: ``, line: null });
+    }
+  }
+
+  renderErrors(errors);
+}
+
+function renderErrors(errors) {
+  const body = document.getElementById('errorsBody');
+  const badge = document.getElementById('errorBadge');
+
+  const errCount = errors.filter(e => e.type === 'error').length;
+  const warnCount = errors.filter(e => e.type === 'warning').length;
+
+  if (errCount > 0) {
+    badge.className = 'panel-hdr-badge badge-err';
+    badge.textContent = `✕ ${errCount} lỗi`;
+  } else if (warnCount > 0) {
+    badge.className = 'panel-hdr-badge badge-warn';
+    badge.textContent = `⚠ ${warnCount} cảnh báo`;
+  } else {
+    badge.className = 'panel-hdr-badge badge-ok';
+    badge.textContent = `✓ OK`;
+  }
+
+  body.innerHTML = errors.map(e => `
+    <div class="error-item err-type-${e.type}">
+      <span class="err-icon">${e.icon}</span>
+      <div class="err-content">
+        <div class="err-msg">${e.msg}</div>
+        ${e.fix ? `<div class="err-fix">${e.fix}</div>` : ''}
+      </div>
+      ${e.line ? `<span class="err-line">L${e.line}</span>` : ''}
+    </div>
+  `).join('');
+}
+
+function showNoErrors() {
+  document.getElementById('errorsBody').innerHTML = `<div class="no-errors"><span style="font-size:24px">🔍</span><span>Chưa có gì để kiểm tra</span></div>`;
+  document.getElementById('errorBadge').className = 'panel-hdr-badge badge-ok';
+  document.getElementById('errorBadge').textContent = '✓ OK';
+}
+
+// ========== RUN / PREVIEW ==========
+function runCode() {
+  const code = document.getElementById('codeEditor').value;
+  const frame = document.getElementById('previewFrame');
+  frame.innerHTML = code;
+}
+
+function clearEditor() {
+  document.getElementById('codeEditor').value = '';
+  document.getElementById('previewFrame').innerHTML = '';
+  updateLineNumbers();
+  showNoErrors();
+}
+
+// ========== MODES ==========
+function setMode(m) {
+  currentMode = m;
+  document.getElementById('modeLabel').textContent = m === 'html' ? 'HTML+CSS' : 'CSS Only';
+  document.querySelectorAll('.ttab').forEach((t, i) => {
+    t.classList.toggle('active', (m === 'html' && i === 0) || (m === 'css' && i === 1));
+  });
+}
+
+// ========== SIZE ==========
+function setSize(size, btn) {
+  const frame = document.getElementById('previewFrame');
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (size === 'full') frame.style.width = '100%';
+  else if (size === 'tablet') frame.style.width = '768px';
+  else if (size === 'mobile') frame.style.width = '375px';
+}
+
+// ========== SIDEBAR TABS ==========
+function setSTab(id, btn) {
+  document.querySelectorAll('.stab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.sidebar-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('pane-' + id).classList.add('active');
+}
+
+// ========== QUICK PROPS ==========
+document.getElementById('pf-bg').addEventListener('input', e => {
+  document.getElementById('pf-bg-text').value = e.target.value;
+});
+document.getElementById('pf-color').addEventListener('input', e => {
+  document.getElementById('pf-color-text').value = e.target.value;
+});
+document.getElementById('pf-bg-text').addEventListener('input', e => {
+  document.getElementById('pf-bg').value = e.target.value;
+});
+document.getElementById('pf-color-text').addEventListener('input', e => {
+  document.getElementById('pf-color').value = e.target.value;
+});
+
+function injectProps() {
+  const w = document.getElementById('pf-width').value;
+  const h = document.getElementById('pf-height').value;
+  const p = document.getElementById('pf-padding').value;
+  const r = document.getElementById('pf-radius').value;
+  const bg = document.getElementById('pf-bg-text').value;
+  const col = document.getElementById('pf-color-text').value;
+  const fs = document.getElementById('pf-fontsize').value;
+  const fw = document.getElementById('pf-fontweight').value;
+  const ta = document.getElementById('pf-textalign').value;
+  const bdr = document.getElementById('pf-border').value;
+  const sh = document.getElementById('pf-shadow').value;
+
+  let styleStr = '';
+  if (w) styleStr += `  width: ${w};\n`;
+  if (h) styleStr += `  height: ${h};\n`;
+  if (p) styleStr += `  padding: ${p};\n`;
+  if (r) styleStr += `  border-radius: ${r};\n`;
+  if (bg) styleStr += `  background: ${bg};\n`;
+  if (col) styleStr += `  color: ${col};\n`;
+  if (fs) styleStr += `  font-size: ${fs};\n`;
+  if (fw && fw !== '400') styleStr += `  font-weight: ${fw};\n`;
+  if (ta && ta !== 'left') styleStr += `  text-align: ${ta};\n`;
+  if (bdr) styleStr += `  border: ${bdr};\n`;
+  if (sh) styleStr += `  box-shadow: ${sh};\n`;
+
+  const code = `<div style="\n${styleStr}">\n  Nội dung của bạn\n</div>`;
+
+  const editor = document.getElementById('codeEditor');
+  const start = editor.selectionStart;
+  if (start > 0 && editor.value.trim()) {
+    editor.value = editor.value + '\n\n' + code;
+  } else {
+    editor.value = code;
+  }
+  updateLineNumbers();
+  runCode();
+  checkErrors();
+}
+
+// ========== INIT ==========
+let currentMode = 'html';
+renderExamples();
+updateLineNumbers();
+
+// Load default example
+document.getElementById('codeEditor').value = examples[0].code;
+updateLineNumbers();
+runCode();
+checkErrors();
+</script>
+
+</body>
+</html>
